@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: green-web
+  labels:
+    app: green-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: green-web
+  template:
+    metadata:
+      labels:
+        app: green-web
+    spec:
+      volumes:
+        - name: web-config
+          configMap:
+            name: green-web-cm
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: web-config
+              mountPath: /usr/share/nginx/html
